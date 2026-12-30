@@ -12,7 +12,7 @@
 ## Stock (hard)
 - Recommend **in-stock items only**.
 - Positive quantity alone is insufficient if the vendor explicitly says backordered/out of stock; contradictory data -> review.
-- Unknown stock or null quantity must not be labeled available; vendor may provide a documented stock flag without count, but the required output still says quantity not reported.
+- Unknown stock or null quantity must not be labeled available; an item the vendor marks in stock without a count goes to **review**, shown as "quantity not reported", and is not recommended until the user confirms the quantity.
 - Never claim live availability based on an old snapshot. Show source/import time.
 
 ## RAM (hard)

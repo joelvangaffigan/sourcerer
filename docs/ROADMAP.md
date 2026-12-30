@@ -1,33 +1,47 @@
 # Sourcerer Roadmap
 
-**Status:** Draft milestones, not a claim of implementation.
+**Status:** Revised 2026-12-30 for temporary inventory sessions. Awaiting approval to start milestone 1. Not a claim of implementation. Reasoning is in [MVP_PROPOSAL.md](MVP_PROPOSAL.md).
 
-## Phase 0 — Discovery and fixtures
-**Deliverables:** architecture recommendation, approved MVP, anonymized sample import formats, draft schemas, synthetic test fixtures.
-**Exit gate:** owner approves stack/deployment assumptions and can verify the mandatory fields and condition codes.
+Each milestone ends with the owner trying the result. The next one starts only after that.
 
-## Phase 1 — PCW import and normalized inventory
-**Deliverables:** upload interface/API, parser, raw-row storage, normalization, import report, snapshot timestamp, in-stock searchable table.
-**Exit gate:** representative sample imports without losing SKU/price/description/quantity; bad rows reported without aborting whole import; no leaked secrets.
+## Milestone 0 — Discovery and architecture (in progress)
+**Deliverables:** architecture recommendation (stack approved), MVP definition, list of conflicts and gaps, sample import format.
+**Exit gate:** owner approves the revised MVP.
 
-## Phase 2 — Eligibility and anomaly engine
-**Deliverables:** installed RAM gate, positive stock handling, MAR exclusion, accepted condition tiers, business-class classification, customer constraint support, anomaly flags, CPU recency mapping.
-**Exit gate:** all baseline tests pass and user can trace each pass/fail/review reason.
+## MVP
 
-## Phase 3 — Comparison and recommendations (MVP target)
-**Deliverables:** scenario filters, sortable shortlist, pricing/condition tradeoffs, explanations, required output fields and snapshot date, side-by-side comparison.
-**Exit gate:** use synthetic dental, Bluebeam and QuickBooks/WorldShip scenarios to reproduce intended outcomes without fabricated facts.
+### Milestone 1 — Load an inventory file
+**Deliverables:** desktop app for Windows and Linux; in-memory inventory sessions in a background process; CSV, text and `.xlsx` import, including password-protected `.xlsx`; saved column matching; import report; inventory table; synthetic fixtures; CI on Windows and Linux.
+**Exit gate:** a representative file imports without losing SKU, price, description or quantity; bad rows are reported without aborting the import; a large file does not freeze the interface; no inventory data or password remains after the session. Full checklist in MVP_PROPOSAL.md.
 
-## Phase 4 — Workflow improvements
-**Deliverables:** saved customer profiles, temporary overrides, exports, configurable scoring and refined CPU catalog.
-**Exit gate:** saved profiles remain unchanged after temporary searches; exports preserve source identity.
+### Milestone 2 — Eligibility and warnings
+**Deliverables:** stock, installed RAM and MAR rules; condition tiers; business-class classification; CPU age table; eligible/review/ineligible results with reasons; anomaly warnings.
+**Exit gate:** every rule in PROCUREMENT_RULES.md has a passing test, and the user can trace each result to its reason.
 
-## Phase 5 — Enrichment and historical insights
-**Deliverables:** manufacturer-specific verification, dock/port checks, inventory/price history, multi-vendor adapters, optional natural language search.
-**Exit gate:** every enrichment has provenance, cross-vendor data is separated, deterministic gates still govern results.
+### Milestone 3 — Customer profiles and overrides
+**Deliverables:** profiles and preferences saved locally, separate from inventory; must/prefer requirements, temporary per-search overrides, full search filters.
+**Exit gate:** the "Dental Office" example works from 14 in to 16 in and from 16 GB to 32 GB, and the saved profile is unchanged.
 
-## Future (not MVP)
-Quoting system integration, monitoring changing availability, multi-tenant SaaS, shared profiles, automated distributor feeds, rich analytics.
+### Milestone 4 — Current computer and shortlist
+**Deliverables:** current-computer entry from pasted text or fields, field-by-field comparison, shortlist with explanations and mandatory fields. Proposed: copy the shortlist to the clipboard.
+**Exit gate:** synthetic dental, Bluebeam and QuickBooks/WorldShip scenarios produce the intended results with no fabricated facts.
+
+### Milestone 5 — Product page links
+**Deliverables:** pasted links, structured-data reading, review screen, paste-text fallback, isolation and address checks.
+**Exit gate:** saved test pages parse correctly, unreadable pages lead to the fallback, local-network links are refused, and no item becomes a candidate without review.
+
+## After the MVP
+- Internal and client-ready exports, with cost and client price kept separate.
+- macOS version, if not already working.
+- Signed installers.
+- More distributors, each through its own adapter, still one temporary session per file.
+- Calibrated, configurable scoring.
+- Approved exceptions, such as a purchased RAM upgrade.
+- Recommendation rules for peripherals.
+- Manufacturer verification, dock and port checks, natural-language search.
+
+## Not planned
+Inventory database, inventory or price history, saved search results, hosting, web server, cloud services, user accounts, availability monitoring.
 
 ## Project discipline
 - Write tests before trusting a new parser or rule.
