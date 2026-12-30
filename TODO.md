@@ -1,16 +1,16 @@
 # TODO — Open Questions and Verification
 
-**Status:** Discovery, 2026-12-30. Architecture and MVP proposed, awaiting approval. Checkboxes record work only after verified.
+**Status:** Discovery, 2026-12-30. Stack and temporary-session design approved; remaining MVP proposals await approval. Checkboxes record work only after verified.
 
 ## Requirements and sample data
 - [ ] Obtain sanitized **current PCW** sample(s); determine real format: XLSX, XLS, CSV, TXT, structured text, etc.
 - [ ] Confirm encryption method and supported password-protected file types. Do **not** commit credentials.
 - [ ] Determine vendor field names and stock semantics (numeric quantity, 'in stock', warehouse, backorder).
-- [ ] Confirm whether updates are full snapshots or delta feeds.
+- [x] Confirm whether updates are full snapshots or delta feeds. A fresh file is loaded for each use (PROD-006).
 - [ ] Confirm condition codes, especially Manufacturer Renewed vs Microsoft Authorized Refurbisher (MAR).
 - [ ] Decide whether Certified Renewed / Open Box require minimum warranty or other buyer checks.
 - [ ] Clarify behavior when price, quantity or OS edition is missing.
-- [ ] Confirm data retention needs and whether proprietary vendor inventory may be stored in deployed app.
+- [x] Confirm data retention needs. Inventory is never stored (PROD-006, PROD-007).
 
 ## Hardware technical verification
 - [ ] Build maintained CPU model/generation table for Intel Core, Core Ultra, AMD Ryzen/PRO; define recency calculation.
@@ -23,10 +23,11 @@
 - [ ] Establish workload tiers: general office, medical/dental, Bluebeam, QuickBooks/WorldShip.
 
 ## Architecture and UX
-- [ ] Approve the stack and MVP in docs/MVP_PROPOSAL.md (options compared there).
-- [ ] Confirm local-only data is acceptable, or that several people need shared data.
+- [x] Approve the stack: Electron, React and TypeScript, no database (TECH-008).
+- [ ] Approve the remaining MVP proposals (TECH-010 to TECH-016).
+- [x] Decide local-only or hosted: local only, no accounts (PROD-009).
 - [ ] Choose a maintained `.xlsx` reader (ExcelJS is unmaintained and has vulnerable dependencies).
-- [ ] Decide when to pay for Windows and macOS signing.
+- [ ] Decide when to pay for Windows signing, and macOS signing if that version ships.
 - [ ] Approve screen-size classes (for example, what counts as 14 in).
 - [ ] Set the age at which an import is stale (proposed: 24 hours).
 - [ ] Create minimal synthetic fixtures for each edge case.
@@ -37,7 +38,8 @@
 - [ ] Establish test runner, linting, CI and issue workflow.
 
 ## MVP implementation (no work claimed yet)
-- [ ] Build import parser and durable source snapshot persistence.
+- [ ] Build in-memory inventory sessions and the import parser.
+- [ ] Build the leak test and the large-file speed test.
 - [ ] Build normalization for price, SKU, stock, CPU, RAM, condition.
 - [ ] Build deterministic policy gate engine with unit tests.
 - [ ] Build anomaly warnings with confidence classifications.
@@ -46,16 +48,16 @@
 - [ ] Build current-computer entry and comparison.
 - [ ] Build recommendation outputs and shortlist.
 - [ ] Build product page link reading with user review.
-- [ ] Build and test on Windows, macOS and Linux.
+- [ ] Build and test on Windows and Linux; macOS afterward.
 - [ ] Run acceptance tests from PRODUCT_REQUIREMENTS.md.
 - [ ] Update README, roadmap, decisions and changelog when implementation begins.
 
 ## Questions for project owner
 - [ ] Is the app initially personal/internal-use, or intended for commercial MSP resale?
 - [x] Can an item marked in stock without a count be recommended? No, it goes to review (BIZ-011).
-- [ ] Who needs access, and must they share data?
 - [ ] Should any prices include markup, tax or shipping?
-- [ ] What are target inventory row counts and refresh frequency?
+- [ ] How many rows does a typical PCW file have? (Refresh is daily.)
+- [ ] Should the MVP include a "Copy shortlist" button?
 - [ ] What exact export or quoting workflow should be supported first?
 
 Do not mark checkboxes complete without evidence (commit, test result, reviewed document, or confirmed answer).

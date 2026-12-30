@@ -2,6 +2,15 @@
 
 All notable documentation and implementation changes are recorded here.
 
+## 2026-12-30 — Temporary inventory sessions
+- Recorded owner approval of Electron, React and TypeScript.
+- Replaced the planned SQLite storage with in-memory sessions that are discarded on close or new session.
+- Removed inventory history, price history, saved results, hosting and accounts from the plan.
+- Limited saved data to customer profiles and basic preferences.
+- Made Windows and Linux the first targets, with macOS secondary.
+- Added leak, session and large-file tests to the plan.
+- **No app code implemented yet.**
+
 ## 2026-12-30 — Architecture and MVP proposal
 - Added docs/MVP_PROPOSAL.md: recommended stack, MVP, conflicts and gaps, first milestone, open questions.
 - Recorded new owner requests: saved profiles with temporary overrides in the MVP, current-hardware input, product page links, and Windows, macOS and Linux versions.

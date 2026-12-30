@@ -4,11 +4,13 @@
 
 Sourcerer is a planned application for quickly converting distributor hardware inventory into accurate, explainable, customer-specific purchasing recommendations. Initial distributor: PCW. Initial user: Blue Ridge Technology (BRT). The project is being developed in Claude, with this repository serving as the durable source of truth.
 
-> **Status (2026-12-30):** Requirements and discovery documentation only. An [architecture and MVP proposal](docs/MVP_PROPOSAL.md) awaits approval. No application, imports, integrations, or scoring engine are implemented yet.
+> **Status (2026-12-30):** Requirements and discovery documentation only. The stack (Electron, React, TypeScript) is approved. The rest of the [architecture and MVP proposal](docs/MVP_PROPOSAL.md) awaits approval. No application, imports, integrations, or scoring engine are implemented yet.
+
+Sourcerer is a **temporary analysis tool, not an inventory management system**. A fresh file is loaded for each use, held in memory, and discarded when the app closes or a new session starts. Only customer profiles and basic preferences are saved, on the user's own computer.
 
 ## Core workflow
 
-1. Import a vendor inventory snapshot (including password-protected files where technically supported), or paste links to product pages.
+1. Load a fresh vendor inventory file (including password-protected files where technically supported), or paste links to product pages.
 2. Normalize manufacturer, model, SKU, price, condition, stock, CPU, RAM, storage and other specifications.
 3. Apply deterministic eligibility rules: **in stock**, business class, **at least 16 GB installed RAM**, accepted condition, and customer-specific requirements.
 4. Flag unusual or unknown specifications without silently inventing product attributes.
@@ -32,9 +34,9 @@ Sourcerer is a planned application for quickly converting distributor hardware i
 | --- | --- |
 | [Product requirements](docs/PRODUCT_REQUIREMENTS.md) | Scope, workflows, MVP, acceptance criteria |
 | [Procurement rules](docs/PROCUREMENT_RULES.md) | Eligibility, condition classification, processor policy, anomaly flags |
-| [Data model](docs/DATA_MODEL.md) | Proposed canonical entities and normalization contracts |
+| [Data model](docs/DATA_MODEL.md) | What is temporary, what is saved, and proposed fields |
 | [Architecture and MVP proposal](docs/MVP_PROPOSAL.md) | Recommended stack, MVP, conflicts, first milestone, open questions |
-| [Architecture](docs/ARCHITECTURE.md) | Proposed modules, security and AI boundaries |
+| [Architecture](docs/ARCHITECTURE.md) | Stack, inventory sessions, modules, security and AI boundaries |
 | [Decisions](docs/DECISIONS.md) | Confirmed rules and unresolved architectural decisions |
 | [Roadmap](docs/ROADMAP.md) | Phased implementation and verification gates |
 | [TODO](TODO.md) | Actionable open tasks and technical verification |

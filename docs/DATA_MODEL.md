@@ -1,73 +1,72 @@
-# Proposed Data Model
+# Data Model
 
-**Status:** Conceptual schema, pending real PCW inventory samples and stack selection. **Not implemented.**
+**Status:** Conceptual, pending a real PCW sample. **Not implemented.** The split between temporary and saved data is a confirmed decision (PROD-006 to PROD-008). Field lists are proposed.
+
+## Two kinds of data
+
+| Temporary: memory only | Saved on this computer |
+| --- | --- |
+| Inventory rows and interpreted values | Customer requirement profiles |
+| Product page values | Basic preferences |
+| Search overrides and current-computer specs | Column matching per distributor (headings only) |
+| Results, warnings and shortlist | |
+| File passwords, only while opening the file | |
+
+Temporary data is discarded when the app closes or a new inventory session starts. There is no database. Saved data is held in small local settings files, and nothing from an inventory file is ever written to them except its column headings.
 
 ## Design principles
-- Keep raw import records immutable, and separate raw data from parsed/normalized facts.
-- Every recommendation is traceable to a vendor, import and SKU/record.
+- Never alter an original row during a session. Keep original and interpreted values separate.
+- Every recommendation is traceable to its source row and SKU.
 - Distinguish missing, unknown, conflicting and verified data. Never invent values.
-- Use decimal currency and normalized units (GB, inches), with original source strings preserved.
-- Model stock as snapshot state, not a live inventory claim.
+- Use decimal currency and normalized units (GB, inches), with original strings preserved.
+- Stock is what the file said when it was loaded, not a live claim.
 
-## Core entities
+## Temporary session data
 
-### Vendor
-`vendor_id`, name, source_format, condition_mapping_version, stock_mapping_version, active.
+### InventorySession
+One loaded inventory file, plus any product pages added to it. `distributor`, source_file_name, file_modified_at, loaded_at, row_count, read_count, problem_count, warning_count.
 
-### ImportBatch
-Covers both uploaded files and pasted links. **Proposed** additions: source_kind (file/web_page), source_url, retrieved_at.
+### SourceRecord
+The original row or page exactly as received. `row_number`, source_kind (file/web_page), source_url and read_at for pages, original_description, original_sku, original_condition, original_stock, original_quantity, original_price, other original columns, parse_warnings.
 
-`import_id`, vendor_id, imported_at (UTC), source_file_name, source_digest, source_format, parser_version, record_count, successful_rows, rejected_rows, warning_count, credential_required (boolean only), status. **No password stored.**
+### InventoryItem
+Interpreted values, linked to one SourceRecord. `vendor_sku` (exact), manufacturer, family, model, price_amount (decimal), currency, quantity_available (nullable), stock_status (in_stock/out_of_stock/backorder/unknown/conflict), condition (new/manufacturer_renewed/certified_renewed/open_box/mar_renewed/third_party_refurbished/unknown).
 
-### RawInventoryRow
-`row_id`, import_id, row_number, raw_payload, original_description, original_sku, original_condition, original_stock, original_quantity, original_price, parse_warnings.
+### Specification
+Belongs to an InventoryItem. `type` (laptop/desktop/workstation/peripheral/other/unknown), commercial_class (business/consumer/unknown), cpu_model_exact, cpu_family, cpu_generation, installed_ram_gb, maximum_ram_gb, storage_total_gb, storage_type, os_edition, screen_size_in, screen_resolution, graphics, ports, wireless, webcam, keyboard_layout, weight_kg, battery_wh. Any value may be unknown. Each carries where it came from and how certain it is (confirmed/likely/unknown/conflicting).
 
-### ProductIdentity
-`product_id`, vendor_id, vendor_sku (exact), manufacturer, family, model, manufacturer_part_number (if confirmed). Never merge across vendors solely on normalized product title.
+### CurrentDevice
+Specs of the hardware being replaced: original_text and the same fields as Specification, each marked parsed, user_entered or unknown. No usernames, serial numbers or customer names.
 
-### InventorySnapshot
-`snapshot_id`, row_id, product_id (nullable pending resolution), import_id, price_amount (decimal), currency, quantity_available (nullable integer), raw_stock_status, stock_status (in_stock/out_of_stock/backorder/unknown/conflict), raw_condition, normalized_condition (new/manufacturer_renewed/certified_renewed/open_box/mar_renewed/third_party_refurbished/unknown), observed_at.
+### Search
+The selected profile, temporary overrides and filters.
 
-### ProductSpecification
-`spec_id`, snapshot_id or product_id + version, type (laptop/desktop/workstation/other/unknown), commercial_class (business/consumer/unknown), cpu_manufacturer, cpu_model_exact, cpu_family, cpu_generation (nullable), installed_ram_gb (nullable), maximum_ram_gb (nullable), memory_configuration, storage_total_gb, storage_type, os_edition, screen_size_in, screen_resolution, graphics, ports, wireless, webcam, keyboard_layout, expansion, weight_kg, battery_wh. Each property should carry confidence/provenance where practical.
+### Evaluation
+Per item: eligibility (eligible/review/ineligible), rule failures, warnings, explanation and position in the order. A warning has a code, a severity and a state (confirmed issue/potential concern/verify specification).
 
-### FactProvenance
-`fact_id`, subject_id, attribute_name, value, source_type (vendor_row/manufacturer_document/manual_verified/inferred), source_reference, verified_at, confidence (confirmed/likely/unknown/conflicting). Model-specific manufacturer options are not necessarily SKU-specific facts.
+## Saved data
 
 ### CustomerProfile
-`profile_id`, label, minimum_ram_gb, minimum_storage_gb, allowed_device_types, desired_screen_range, budget, preferred_brands, workload_tags, required_os, required_ports, required_dock, graphics, notes, version. **Proposed:** each requirement carries a strength (must/prefer). Keep customer personal information out of public repo.
+`label`, minimum_ram_gb, minimum_storage_gb, allowed_device_types, desired_screen_range, budget, preferred_brands, workload_tags, required_os, required_ports, required_dock, graphics, notes. **Proposed:** each requirement carries a strength (must/prefer).
 
-### CurrentDevice (proposed)
-`current_device_id`, scenario_id, original_text, and the same specification fields as ProductSpecification, each marked parsed, user_entered or unknown. Describes the hardware being replaced. No usernames, serial numbers or customer names.
+### Preferences
+Window layout, visible columns, default filters. No file paths, file contents, passwords or recent searches.
 
-### SearchScenario
-`scenario_id`, profile_id (optional), profile_version, transient_overrides, evaluated_import_ids, created_at, normalized_filters, query_text (optional). Temporary overrides must not mutate saved profile.
+### DistributorMapping
+Distributor name, which column heading matches which field, and how that distributor's condition and stock terms are read.
 
-### EvaluationResult
-`evaluation_id`, scenario_id, snapshot_id, eligibility (eligible/review/ineligible), gate_failures, warnings, score (nullable), score_components, explanation, rules_version, evaluated_at.
-
-### Anomaly
-`anomaly_id`, snapshot_id, code, severity (info/warning/critical), evidence_state (confirmed_issue/potential_concern/needs_verification), message, supporting_fact_ids.
+## Reference data
+Shipped with the app and versioned with the code: CPU generations, business-class families, standard condition terms.
 
 ## Important invariants
-- A record's normalized description must not replace its original vendor description.
+- Inventory data and passwords are never written to disk, logs, crash reports or browser storage by the app.
+- Starting a new session leaves nothing from the previous one.
+- An interpreted description must not replace the original vendor description.
 - Vendor SKU and price are never generated by AI.
-- Missing stock/quantity is not the same as zero or confirmed stock.
-- CPU generation must be linked to a reference/mapping version.
-- MAR Renewed and Manufacturer Renewed always have separate canonical codes.
+- Missing stock or quantity is not the same as zero or confirmed stock.
+- MAR Renewed and Manufacturer Renewed always have separate codes.
 - An override never weakens a company rule and never changes the saved profile.
 - Web-page values are not used for eligibility until the user has reviewed them.
-- Price and quantity history retained per snapshot and condition.
 
-## Initial processing contract
-1. Parse file to immutable rows.
-2. Normalize values and note uncertainty/conflicts.
-3. Validate required fields and assign parse diagnostics.
-4. Apply vendor-specific condition/stock mapping.
-5. Enrich specifications only with source-tagged evidence.
-6. Run deterministic gates.
-7. Create ranked, human-readable evaluations.
-8. Display/export with snapshot date and raw description.
-
-## Open schema choices
-Storage engine; multiple listings per SKU within same import; SKU changes; inventory full-vs-delta semantics; true manufacturer-part-number resolution; source provenance granularity; handling multi-currency and quantity bands.
+## Open choices
+Several rows with the same SKU in one file; manufacturer part numbers; multiple currencies and quantity price breaks.

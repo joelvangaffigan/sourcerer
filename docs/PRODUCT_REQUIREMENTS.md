@@ -3,12 +3,12 @@
 **Status:** Working requirements baseline, 2026-12-30. No features implemented.
 
 ## Purpose and success criteria
-Sourcerer helps an MSP move from a fresh distributor inventory file to a defensible customer hardware shortlist within minutes, with no invented prices or specifications. It is initially for BRT using PCW inventory, with extensibility for more vendors later.
+Sourcerer helps an MSP move from a fresh distributor inventory file to a defensible customer hardware shortlist within minutes, with no invented prices or specifications. It is a temporary analysis tool, not an inventory management system: a new file is loaded for each use, and inventory is discarded afterward. It is initially for BRT using PCW inventory, with extensibility for more vendors later.
 
 ## Users and primary jobs
 - MSP owner / procurement: find appropriate business-class hardware rapidly; inspect price, quantity, condition and suitability.
 - Sales / technical consultant: compare options for a customer, identify limitations, generate evidence-backed recommendations.
-- Administrator: upload snapshots, manage classification rules and diagnostics.
+- Whoever sets up the app: match distributor columns, manage profiles, review import problems. There are no accounts or roles.
 
 ## MVP (P0)
 The scope below reflects the owner's requests of 2026-12-30. Build order is in ROADMAP.md.
@@ -21,11 +21,15 @@ The scope below reflects the owner's requests of 2026-12-30. Build order is in R
 6. Detect anomalies, label *confirmed / potential / verify*, and do not automatically discard otherwise eligible anomalies.
 7. Display a comparable shortlist with **SKU, price, original vendor description, quantity available**; include condition, specs, explanation and warnings, with side-by-side comparison. **Proposed:** simple ordering instead of a weighted score until weights are calibrated.
 8. Save reusable customer requirement profiles (for example, "Dental Office"). Any requirement can be overridden for one search without changing the saved profile or weakening the baseline rules.
-9. Expose import freshness and data provenance; prevent stale snapshot from masquerading as live stock.
+9. Expose import freshness and data provenance; never present a loaded file as live stock.
 10. Provide unit tests for parsing and every hard-rule decision, including unknown stock, MAR vs manufacturer renewed, sub-16GB RAM and missing attributes.
 11. Provide an input box for the current specs of the hardware being replaced, and compare candidates against them.
 12. Accept pasted website URLs as a source of candidates, alongside uploaded inventory files. Extracted values are reviewed by the user before use.
-13. Run as an application on Windows, macOS and Linux.
+13. Run as a desktop application on Windows and Linux, with macOS as a secondary target. No hosting, server, cloud service or account is needed.
+14. Hold inventory in memory only, and discard it when the app closes or a new session starts. Keep no inventory history, price history or earlier results.
+15. Save profiles and basic preferences locally, separate from inventory.
+16. Process large inventories without freezing the interface.
+17. Never write inventory data or file passwords to logs, crash reports or persistent browser storage.
 
 ## Post-MVP (P1/P2)
 - Exports for internal/client use.
@@ -33,10 +37,9 @@ The scope below reflects the owner's requests of 2026-12-30. Build order is in R
 - Multi-vendor import adapters, per-vendor terminology mapping.
 - Manufacturer spec enrichment with SKU/configuration-specific provenance.
 - CPU performance references and refreshed generation mapping.
-- Price and stock history per vendor/SKU/condition over snapshots.
 - Natural-language query interpretation with visible interpreted criteria.
 - Optional AI rationale/description extraction, never bypassing hard rules.
-- Quoting integrations and optional MSP-wide tenancy only after demand established.
+- Quoting integrations only after demand established.
 
 ## Representative scenarios
 **Dental / medical office:** compact, reliable business desktop or 14/16-inch business laptop, minimum 16 GB, Windows 11 Pro where needed, competitive lifecycle cost.
@@ -48,7 +51,7 @@ The scope below reflects the owner's requests of 2026-12-30. Build order is in R
 **Nonprofit general office:** budget-conscious business system, M365/browser/video meeting suitability, 16 GB minimum and reasonable longevity.
 
 ## Output requirements
-Every displayed recommendation: exact vendor SKU; price with currency; complete unaltered vendor description; vendor-reported quantity available (an item marked in stock without a count shows 'not reported' and goes to review until the user confirms the quantity); brand/model; condition; normalized CPU/RAM/storage/OS; notebook display size; configuration flags; reasons for recommendation; source snapshot timestamp.
+Every displayed recommendation: exact vendor SKU; price with currency; complete unaltered vendor description; vendor-reported quantity available (an item marked in stock without a count shows 'not reported' and goes to review until the user confirms the quantity); brand/model; condition; normalized CPU/RAM/storage/OS; notebook display size; configuration flags; reasons for recommendation; time the source was loaded.
 
 ## Detailed acceptance tests
 - New/Manufacturer Renewed, 16 GB, positive stock, business-class candidate passes primary eligibility when other mandatory customer requirements pass.
@@ -62,6 +65,7 @@ Every displayed recommendation: exact vendor SKU; price with currency; complete 
 - Ranking never overrides hard eligibility rules.
 - Bad/partial row never crashes entire import; report parsing issue.
 - Source data retains exact vendor terms, including condition and SKU.
+- After a new session or restart, no earlier inventory, search or result can be seen or found on disk, while saved profiles and preferences remain.
 - Resetting overrides restores the saved profile values exactly.
 - Pasted current specs keep the original text; unrecognized fields show as unknown and are never reported as an upgrade or downgrade.
 - An unreadable web page offers manual entry and never produces guessed values.
