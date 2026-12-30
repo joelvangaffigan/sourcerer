@@ -16,6 +16,17 @@ Use this log to distinguish settled business policy from technical proposals. Da
 | BIZ-009 | Every recommendation includes SKU, price, description, available quantity | Purchasing actionability |
 | BIZ-010 | Customer-specific constraints can raise baseline requirements | Different software workloads |
 
+## Confirmed product scope
+Requested by the owner on 2026-12-30.
+
+| ID | Decision | Rationale |
+| --- | --- | --- |
+| PROD-001 | Saved customer profiles with temporary overrides are a priority feature | Recurring client requests with small variations |
+| PROD-002 | An input box captures the specs of the hardware being replaced | Compare current with recommended |
+| PROD-003 | Pasted website URLs are a candidate source alongside uploaded inventory | Find candidates outside distributor files |
+| PROD-004 | The app has Windows, macOS and Linux versions | Usable on any of the three |
+| PROD-005 | Build incrementally, validating each major component before the next | Catch problems early |
+
 ## Working technical policies — proposed for approval
 | ID | Proposal | Status |
 | --- | --- | --- |
@@ -23,12 +34,18 @@ Use this log to distinguish settled business policy from technical proposals. Da
 | TECH-002 | Immutable raw imports plus normalized snapshot tables | Proposed |
 | TECH-003 | Unknown mandatory attributes route to review, not pass | Proposed |
 | TECH-004 | Versioned rule engine and transparent scoring | Proposed |
-| TECH-005 | Saved profiles with temporary search overrides | Proposed / post-MVP |
+| TECH-005 | Saved profiles with temporary search overrides | Superseded by PROD-001 |
 | TECH-006 | AI enrichment optional with source-tagged facts | Proposed |
 | TECH-007 | Begin with single-vendor, single-team MVP | Proposed |
+| TECH-008 | Electron, TypeScript, React and local SQLite | Proposed 2026-12-30; alternatives in MVP_PROPOSAL.md |
+| TECH-009 | Parsing and rules in a package independent of the desktop shell | Proposed 2026-12-30 |
+| TECH-010 | Simple ordering in the MVP; weighted scoring after calibration | Proposed 2026-12-30 |
+| TECH-011 | Web-page values require user review; no bypassing of site restrictions | Proposed 2026-12-30 |
+| TECH-012 | Known consumer models hidden unless requested; unknown class goes to review | Proposed 2026-12-30 |
+| TECH-013 | No exceptions to the RAM or MAR rules in the MVP | Proposed 2026-12-30 |
 
 ## Open decisions
-- Backend, frontend, database and deployment model.
+- Approval of the proposed stack and MVP (TECH-008 to TECH-013).
 - Initial accepted import formats and encrypted file support.
 - Whether PCW exports are complete snapshots or incremental.
 - Whether unknown stock quantity with positive stock flag can be recommended (baseline assumes quantity must be available for results).

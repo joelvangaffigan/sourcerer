@@ -15,6 +15,8 @@
 `vendor_id`, name, source_format, condition_mapping_version, stock_mapping_version, active.
 
 ### ImportBatch
+Covers both uploaded files and pasted links. **Proposed** additions: source_kind (file/web_page), source_url, retrieved_at.
+
 `import_id`, vendor_id, imported_at (UTC), source_file_name, source_digest, source_format, parser_version, record_count, successful_rows, rejected_rows, warning_count, credential_required (boolean only), status. **No password stored.**
 
 ### RawInventoryRow
@@ -33,10 +35,13 @@
 `fact_id`, subject_id, attribute_name, value, source_type (vendor_row/manufacturer_document/manual_verified/inferred), source_reference, verified_at, confidence (confirmed/likely/unknown/conflicting). Model-specific manufacturer options are not necessarily SKU-specific facts.
 
 ### CustomerProfile
-`profile_id`, label, minimum_ram_gb, allowed_device_types, desired_screen_range, budget, preferred_brands, workload_tags, required_os, required_ports, required_dock, notes, version. Keep customer personal information out of public repo.
+`profile_id`, label, minimum_ram_gb, minimum_storage_gb, allowed_device_types, desired_screen_range, budget, preferred_brands, workload_tags, required_os, required_ports, required_dock, graphics, notes, version. **Proposed:** each requirement carries a strength (must/prefer). Keep customer personal information out of public repo.
+
+### CurrentDevice (proposed)
+`current_device_id`, scenario_id, original_text, and the same specification fields as ProductSpecification, each marked parsed, user_entered or unknown. Describes the hardware being replaced. No usernames, serial numbers or customer names.
 
 ### SearchScenario
-`scenario_id`, profile_id (optional), transient_overrides, evaluated_import_ids, created_at, normalized_filters, query_text (optional). Temporary overrides must not mutate saved profile.
+`scenario_id`, profile_id (optional), profile_version, transient_overrides, evaluated_import_ids, created_at, normalized_filters, query_text (optional). Temporary overrides must not mutate saved profile.
 
 ### EvaluationResult
 `evaluation_id`, scenario_id, snapshot_id, eligibility (eligible/review/ineligible), gate_failures, warnings, score (nullable), score_components, explanation, rules_version, evaluated_at.
@@ -50,6 +55,8 @@
 - Missing stock/quantity is not the same as zero or confirmed stock.
 - CPU generation must be linked to a reference/mapping version.
 - MAR Renewed and Manufacturer Renewed always have separate canonical codes.
+- An override never weakens a company rule and never changes the saved profile.
+- Web-page values are not used for eligibility until the user has reviewed them.
 - Price and quantity history retained per snapshot and condition.
 
 ## Initial processing contract
