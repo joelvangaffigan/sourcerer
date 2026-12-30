@@ -15,6 +15,7 @@ Use this log to distinguish settled business policy from technical proposals. Da
 | BIZ-008 | Flag unusual hardware rather than blanket-exclude | Allow reviewed purchasing tradeoffs |
 | BIZ-009 | Every recommendation includes SKU, price, description, available quantity | Purchasing actionability |
 | BIZ-010 | Customer-specific constraints can raise baseline requirements | Different software workloads |
+| BIZ-011 | Items marked in stock without a count go to review until the user confirms the quantity (2026-12-30) | Keeps the in-stock rule strict without hiding possible deals |
 
 ## Confirmed product scope
 Requested by the owner on 2026-12-30.
@@ -48,7 +49,6 @@ Requested by the owner on 2026-12-30.
 - Approval of the proposed stack and MVP (TECH-008 to TECH-013).
 - Initial accepted import formats and encrypted file support.
 - Whether PCW exports are complete snapshots or incremental.
-- Whether unknown stock quantity with positive stock flag can be recommended (baseline assumes quantity must be available for results).
 - Warranty requirements for Open Box and Certified Renewed.
 - How to establish CPU age and exceptional-value threshold.
 - Multi-user access, client privacy and export destinations.

@@ -95,7 +95,7 @@ The user pastes one or more links. Sourcerer opens each page once and fills in w
 2. Otherwise, look for labeled values in the page.
 3. If the page cannot be read, the user pastes the page's text or types the details.
 
-**Limits to expect.** Some stores block automated reading, and Sourcerer will not try to get around that. Pages that need a sign-in use the paste option. Most stores show "in stock" without a count, which raises question 1 below. A web price is a snapshot, so the time it was read is always shown.
+**Limits to expect.** Some stores block automated reading, and Sourcerer will not try to get around that. Pages that need a sign-in use the paste option. Most stores show "in stock" without a count, so those items go to review until the user confirms the quantity. A web price is a snapshot, so the time it was read is always shown.
 
 **Safety.** Only `http` and `https` links are opened. Addresses on the local network are refused, including after a redirect. Pages run isolated from the app and its data. Page text is treated as data, never as instructions.
 
@@ -105,7 +105,7 @@ The user pastes one or more links. Sourcerer opens each page once and fills in w
 
 | # | Conflict | Proposed resolution |
 | --- | --- | --- |
-| 1 | An item marked in stock without a count: PROCUREMENT_RULES allows showing "quantity not reported", while PRODUCT_REQUIREMENTS says not to recommend it. | **Owner decision.** Until then, send it to review. |
+| 1 | An item marked in stock without a count: PROCUREMENT_RULES allows showing "quantity not reported", while PRODUCT_REQUIREMENTS says not to recommend it. | **Decided 2026-12-30:** send it to review until the user confirms the quantity (BIZ-011). |
 | 2 | Business class is an eligibility rule in README, but a preference in PROCUREMENT_RULES. | Known consumer models are hidden unless requested. Unknown models go to review. |
 | 3 | Saved profiles were post-MVP, but the owner has now prioritized them. | Moved into the MVP. |
 | 4 | An 8 GB computer may qualify with an approved RAM upgrade in one place, but the rules cannot be bypassed in another. | It does not qualify in the MVP. An approved-exception process comes later. |
@@ -156,9 +156,8 @@ The remaining milestones are in [ROADMAP.md](ROADMAP.md).
 
 ## 9. Questions for the owner
 
-1. Can an item marked in stock without a count be recommended?
-2. Can you provide a PCW sample? Column headings and a few rows with altered values are enough. Do not commit a real file, because this repository is public.
-3. Will more than one person need to share the same profiles and inventory? If so, a shared server moves up the plan.
-4. Is this for internal use only, or might it be sold to other MSPs? That affects signing, licensing and whether the repository should stay public.
+1. Can you provide a PCW sample? Column headings and a few rows with altered values are enough. Do not commit a real file, because this repository is public.
+2. Will more than one person need to share the same profiles and inventory? If so, a shared server moves up the plan.
+3. Is this for internal use only, or might it be sold to other MSPs? That affects signing, licensing and whether the repository should stay public.
 
-Only question 2 affects milestone 1, and building can start on synthetic files before it is answered.
+Only question 1 affects milestone 1, and building can start on synthetic files before it is answered.

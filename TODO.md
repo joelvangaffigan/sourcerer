@@ -52,7 +52,7 @@
 
 ## Questions for project owner
 - [ ] Is the app initially personal/internal-use, or intended for commercial MSP resale?
-- [ ] Can an item marked in stock without a count be recommended?
+- [x] Can an item marked in stock without a count be recommended? No, it goes to review (BIZ-011).
 - [ ] Who needs access, and must they share data?
 - [ ] Should any prices include markup, tax or shipping?
 - [ ] What are target inventory row counts and refresh frequency?

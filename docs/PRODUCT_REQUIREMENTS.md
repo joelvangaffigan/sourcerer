@@ -48,7 +48,7 @@ The scope below reflects the owner's requests of 2026-12-30. Build order is in R
 **Nonprofit general office:** budget-conscious business system, M365/browser/video meeting suitability, 16 GB minimum and reasonable longevity.
 
 ## Output requirements
-Every displayed recommendation: exact vendor SKU; price with currency; complete unaltered vendor description; vendor-reported quantity available (or 'not reported' and not recommended); brand/model; condition; normalized CPU/RAM/storage/OS; notebook display size; configuration flags; reasons for recommendation; source snapshot timestamp.
+Every displayed recommendation: exact vendor SKU; price with currency; complete unaltered vendor description; vendor-reported quantity available (an item marked in stock without a count shows 'not reported' and goes to review until the user confirms the quantity); brand/model; condition; normalized CPU/RAM/storage/OS; notebook display size; configuration flags; reasons for recommendation; source snapshot timestamp.
 
 ## Detailed acceptance tests
 - New/Manufacturer Renewed, 16 GB, positive stock, business-class candidate passes primary eligibility when other mandatory customer requirements pass.

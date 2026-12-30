@@ -8,6 +8,7 @@ All notable documentation and implementation changes are recorded here.
 - Reorganized the roadmap into five MVP milestones.
 - Updated the requirements, architecture, data model, decisions, README and TODO to match.
 - Added AGENTS.md and CLAUDE.md with working instructions.
+- Recorded the owner's decision that items in stock without a count go to review (BIZ-011).
 - **No app code implemented yet.**
 
 ## 2026-12-30 — Initial project documentation
